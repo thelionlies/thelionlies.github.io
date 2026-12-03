@@ -155,11 +155,13 @@
     e.viewTransition.types.add(arrivedBySwitch ? 'persona' : 'page');
   });
 
-  // Before a switch, glide back to the top of the page, then transition
-  // (home keeps its place instead: the other side opens at the same scene)
+  // Before a switch, glide back to the top of the page (every page, both
+  // directions), then transition
   function scrollTopThen(cb) {
-    if (currentPage === 'home' || scrollY <= 4) return cb();
+    if (scrollY <= 4) return cb();
     if (reduceMotion) { scrollTo(0, 0); return cb(); }
+    const html = document.documentElement;
+    html.style.scrollSnapType = 'none';              // home's snapping mustn't catch the glide
     const started = performance.now();
     let done = false;
     const finish = () => { if (!done) { done = true; cb(); } };
@@ -193,16 +195,8 @@
       } else {
         targetUrl = isLayon ? `../${fileName}` : `layon/${fileName}`;
       }
-      // Home: remember which scene we're in and how far through it, so the
-      // other side opens at the same point (both homepages share one layout)
-      const scenes = [...document.querySelectorAll('[data-scene]')];
-      if (scenes.length) {
-        let i = 0;
-        scenes.forEach((el, k) => { if (el.getBoundingClientRect().top <= 60) i = k; });
-        const r = scenes[i].getBoundingClientRect();
-        const f = Math.max(0, Math.min(1, (60 - r.top) / Math.max(1, r.height)));
-        try { sessionStorage.setItem('sceneSpot', JSON.stringify({ i, f, top: scrollY < 4 })); } catch {}
-      }
+      // Every switch starts from the top now, so the other side opens at its top too
+      try { sessionStorage.removeItem('sceneSpot'); } catch {}
 
       scrollTopThen(() => {
         if (morphs) {
