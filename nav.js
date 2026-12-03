@@ -155,9 +155,29 @@
     e.viewTransition.types.add(arrivedBySwitch ? 'persona' : 'page');
   });
 
+  // Before a switch, glide back to the top of the page, then transition
+  // (home keeps its place instead: the other side opens at the same scene)
+  function scrollTopThen(cb) {
+    if (currentPage === 'home' || scrollY <= 4) return cb();
+    if (reduceMotion) { scrollTo(0, 0); return cb(); }
+    const started = performance.now();
+    let done = false;
+    const finish = () => { if (!done) { done = true; cb(); } };
+    const check = now => {
+      if (scrollY <= 1 || now - started > 1200) finish();
+      else requestAnimationFrame(check);
+    };
+    scrollTo({ top: 0, behavior: 'smooth' });
+    requestAnimationFrame(check);
+  }
+
   const toggle = document.getElementById('personaToggle');
+  let switching = false;
+  addEventListener('pageshow', () => { switching = false; });  // back button restores this page
   if (toggle) {
     toggle.addEventListener('change', () => {
+      if (switching) return;
+      switching = true;
       const goingToLayon = toggle.checked;
       try {
         sessionStorage.setItem('personaToggled', '1');
@@ -184,17 +204,19 @@
         try { sessionStorage.setItem('sceneSpot', JSON.stringify({ i, f, top: scrollY < 4 })); } catch {}
       }
 
-      if (morphs) {
-        // The logo completes into the whole square, then the page changes
-        setWhole(true);
-        nameBioBlocks(true);
-        setTimeout(() => { window.location.href = targetUrl; }, 260);
-      } else {
-        setWhole(true);
-        flash.style.background = goingToLayon ? '#0e0f15' : '#f6f4ee';
-        flash.classList.add('active');
-        setTimeout(() => { window.location.href = targetUrl; }, 500);
-      }
+      scrollTopThen(() => {
+        if (morphs) {
+          // The logo completes into the whole square, then the page changes
+          setWhole(true);
+          nameBioBlocks(true);
+          setTimeout(() => { window.location.href = targetUrl; }, 260);
+        } else {
+          setWhole(true);
+          flash.style.background = goingToLayon ? '#0e0f15' : '#f6f4ee';
+          flash.classList.add('active');
+          setTimeout(() => { window.location.href = targetUrl; }, 500);
+        }
+      });
     });
   }
 
