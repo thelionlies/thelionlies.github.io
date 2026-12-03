@@ -317,32 +317,43 @@
       }, { once: true });
     }
 
-    const h1 = document.querySelector('#header-container h1');
-    const role = document.querySelector('#header-container .profile-type');
-    const word = document.querySelector('#header-container .topbar-word');
-    if (h1) transform(h1, other.name, persona.name);
-    if (role) transform(role, other.role, persona.role);
-    if (word) transform(word, isLayon ? 'Lion' : 'Láyon', isLayon ? 'Láyon' : 'Lion');
+    const runEffects = () => {
+      const h1 = document.querySelector('#header-container h1');
+      const role = document.querySelector('#header-container .profile-type');
+      const word = document.querySelector('#header-container .topbar-word');
+      if (h1) transform(h1, other.name, persona.name);
+      if (role) transform(role, other.role, persona.role);
+      if (word) transform(word, isLayon ? 'Lion' : 'Láyon', isLayon ? 'Láyon' : 'Lion');
 
-    if (!reduceMotion) {
-      let prev = new Set();
-      try {
-        prev = new Set(JSON.parse(sessionStorage.getItem('prevTexts') || '[]'));
-        sessionStorage.removeItem('prevTexts');
-      } catch {}
-      const changed = nodes => nodes.filter(n => !prev.has(n.nodeValue.trim()));
-      decode(changed(contentTextNodes(document.body)));
+      if (!reduceMotion) {
+        let prev = new Set();
+        try {
+          prev = new Set(JSON.parse(sessionStorage.getItem('prevTexts') || '[]'));
+          sessionStorage.removeItem('prevTexts');
+        } catch {}
+        const changed = nodes => nodes.filter(n => !prev.has(n.nodeValue.trim()));
+        decode(changed(contentTextNodes(document.body)));
 
-      // Work and Explore entries arrive a moment later; decode those too
-      const observer = new MutationObserver(records => {
-        const added = [];
-        records.forEach(r => r.addedNodes.forEach(n => {
-          if (n.nodeType === 1) added.push(...contentTextNodes(n));
-        }));
-        decode(changed(added));
-      });
-      observer.observe(document.body, { childList: true, subtree: true });
-      setTimeout(() => observer.disconnect(), 2000);
+        // Work and Explore entries arrive a moment later; decode those too
+        const observer = new MutationObserver(records => {
+          const added = [];
+          records.forEach(r => r.addedNodes.forEach(n => {
+            if (n.nodeType === 1) added.push(...contentTextNodes(n));
+          }));
+          decode(changed(added));
+        });
+        observer.observe(document.body, { childList: true, subtree: true });
+        setTimeout(() => observer.disconnect(), 2000);
+      }
+    };
+
+    // Scroll back to the top first (home restores its own scene position
+    // above instead), so the scramble plays where it's actually visible
+    if (currentPage !== 'home' && scrollY > 4) {
+      if (reduceMotion) { scrollTo(0, 0); runEffects(); }
+      else { scrollTo({ top: 0, behavior: 'smooth' }); setTimeout(runEffects, 350); }
+    } else {
+      runEffects();
     }
   }
 })();
