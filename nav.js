@@ -319,8 +319,10 @@
 
     const h1 = document.querySelector('#header-container h1');
     const role = document.querySelector('#header-container .profile-type');
+    const word = document.querySelector('#header-container .topbar-word');
     if (h1) transform(h1, other.name, persona.name);
     if (role) transform(role, other.role, persona.role);
+    if (word) transform(word, isLayon ? 'Lion' : 'Láyon', isLayon ? 'Láyon' : 'Lion');
 
     if (!reduceMotion) {
       let prev = new Set();
