@@ -1,4 +1,4 @@
-// A photo slot for Work and Explore entries. With an `image` in data.js it
+// A photo slot for Work and Lab entries. With an `image` in data.js it
 // shows the photo. Without one, a dark placeholder tile with a line symbol drawn
 // for that entry (its `symbol` in data.js) on a dark tile. Symbols live on a 48×48 grid.
 window.thumb = (() => {

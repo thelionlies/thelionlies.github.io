@@ -33,8 +33,8 @@ It's a static site: plain HTML, CSS, and vanilla JavaScript. No build step, no f
 /explore.js                    Fetches data/explore-{lion,layon}.json, renders explore.html for each identity
 /data/portfolio-lion.json      Lion's work entries — edit this to change Lion's Work page
 /data/portfolio-layon.json     Láyon's work entries — edit this to change Láyon's Work page
-/data/explore-lion.json        Lion's explore entries — edit this to change Lion's Explore page
-/data/explore-layon.json       Láyon's explore entries — edit this to change Láyon's Explore page
+/data/explore-lion.json        Lion's explore entries — edit this to change Lion's Lab page
+/data/explore-layon.json       Láyon's explore entries — edit this to change Láyon's Lab page
 /cv/                           DE_LEON_Ivan_Yuri.pdf (Lion's CV), layon_cv.pdf (Láyon's artist statement)
 /images/                       lion.jpg, layon.png
 /404.html                      Shown by GitHub Pages for any missing URL; themes itself per identity
@@ -50,7 +50,7 @@ Both identities have the same four tabs. Only content changes.
 |---------|--------------|-------------------|
 | Home    | index.html   | index.html        |
 | Work    | work.html    | work.html         |
-| Explore | explore.html | explore.html      |
+| Lab     | explore.html | explore.html      |
 | Bio     | cv.html      | cv.html           |
 
 The Bio tab is deliberately named "Bio" rather than "CV" because the two pages differ: Lion's `cv.html` embeds a CV PDF, while Láyon's `cv.html` is the artist statement written out as HTML (with the PDF linked below it).
@@ -61,7 +61,7 @@ The Bio tab is deliberately named "Bio" rather than "CV" because the two pages d
 
 On toggle change, `nav.js` navigates to the equivalent page in the other identity's folder. `style.css` turns on cross-document view transitions (`@view-transition { navigation: auto; }`), so every navigation, including the toggle, cross-fades instead of blinking. Browsers without them (currently Firefox) fall back to a full-page flash div (light → Lion, dark → Láyon); its colors (`#f6f4ee` Lion, `#0e0f15` Láyon) must stay in sync with `--bg` in `style.css`. Both are off for people who prefer reduced motion.
 
-**Transformation on switch:** before leaving, `nav.js` saves the page's visible text to `sessionStorage` (`prevTexts`). On arrival, the name and role rewrite themselves letter by letter from the other persona's, and every other piece of text that differs from the previous page decodes in from random letters (text shared by both sides, like the nav and section labels, stays still). Work and Explore entries, which load a moment later, are caught by a short-lived `MutationObserver`.
+**Transformation on switch:** before leaving, `nav.js` saves the page's visible text to `sessionStorage` (`prevTexts`). On arrival, the name and role rewrite themselves letter by letter from the other persona's, and every other piece of text that differs from the previous page decodes in from random letters (text shared by both sides, like the nav and section labels, stays still). Work and Lab entries, which load a moment later, are caught by a short-lived `MutationObserver`.
 
 **Portrait hint (homepages):** hovering the portrait shakes the page, flashes the other persona's photo, nudges the toggle halfway, and briefly scrambles the page's text before it settles back. The markup is `.portrait-switch` with a `.portrait-cover` (this persona) and `.portrait-reveal` (the other) image.
 
@@ -118,6 +118,6 @@ Each live page has a meta description, Open Graph and Twitter tags (for link pre
 
 Stored in `/cv/`. Referenced with a cache-busting query string (`?v=YYYYMMDD`). Update the version string in the HTML when replacing a PDF.
 
-### Work and Explore placeholders
+### Work and Lab placeholders
 
-`thumb.js` draws the placeholder tile (a symbol per entry, set by `symbol` in `data/*.json`) on Work and Explore entries until they have an `image`.
+`thumb.js` draws the placeholder tile (a symbol per entry, set by `symbol` in `data/*.json`) on Work and Lab entries until they have an `image`.

@@ -38,7 +38,7 @@
   let arrivedBySwitch = false;
   try { arrivedBySwitch = !!sessionStorage.getItem('personaToggled'); } catch {}
 
-  const tabs = [['home', 'Home'], ['work', 'Work'], ['explore', 'Explore'], ['cv', 'Bio']];
+  const tabs = [['home', 'Home'], ['work', 'Work'], ['explore', 'Lab'], ['cv', 'Bio']];
   const navBase = isLayon ? '/layon/' : '/';
 
   // Favicon: static <link rel="icon"> in each page (crawlable, so search results show it)
@@ -350,7 +350,7 @@
         const changed = nodes => nodes.filter(n => !prev.has(n.nodeValue.trim()));
         decode(changed(contentTextNodes(document.body)));
 
-        // Work and Explore entries arrive a moment later; decode those too
+        // Work and Lab entries arrive a moment later; decode those too
         const observer = new MutationObserver(records => {
           const added = [];
           records.forEach(r => r.addedNodes.forEach(n => {
