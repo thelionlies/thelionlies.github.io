@@ -85,6 +85,7 @@
     "description": "Machine translation has improved dramatically, but it remains unclear what the ceiling actually looks like. This benchmark attempts to define and measure that upper bound, drawing on contributed datasets from researchers across multiple languages and contexts.",
     "thought": "Fun to be a contributor to an open source study like this.",
     "links": {
+      "repo": "https://github.com/zouharvi/last-translation-benchmark",
       "arxiv": "https://arxiv.org/abs/2609.04173",
       "link": "last-translation"
     }
