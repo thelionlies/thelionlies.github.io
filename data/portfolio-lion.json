@@ -139,7 +139,7 @@
     "symbol": "network",
     "type": "software",
     "tags": [],
-    "summary": "Simulates two-party elections where voters shift stance over time based on social influence.",
+    "summary": "Simulates two-party elections where voters shift stance over time based on social influence, grounded in Social Impact Theory (Nowak, Szamrej & Latané, 1990).",
     "description": "Two-party elections involve complex social influence dynamics that simple models fail to capture. SIMS is a Java-based election simulation with a GUI, where simulated voters are placed on a social network and choose between two political parties. Each voter's stance can shift over time based on the influence of nearby voters, grounded in Social Impact Theory (Nowak, Szamrej & Latané, 1990).",
     "thought": "Built as a final project for a course in my master's.",
     "links": {
