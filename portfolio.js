@@ -6,6 +6,9 @@ const bar = document.getElementById('tag-filters');
 const isLayon = window.location.pathname.includes('/layon/');
 const dataPath = isLayon ? '../data/portfolio-layon.json' : 'data/portfolio-lion.json';
 
+// "More" buttons are switched off: set to true to let visitors expand descriptions again
+const SHOW_MORE = false;
+
 const linkLabels = { repo: 'Repo', paper: 'Paper', arxiv: 'arXiv', huggingface: 'HuggingFace', demo: 'Demo', slides: 'Slides', video: 'Video', site: 'Site' };
 const typeLabels = { research: 'Academic Research', professional: 'Professional Work', software: 'Software', project: 'Project', online: 'Online', print: 'Print' };
 
@@ -62,7 +65,7 @@ if (entry.summary) {
   summary.textContent = entry.summary;
   card.appendChild(summary);
 
-  if (entry.description) {
+  if (entry.description && SHOW_MORE) {
     const moreBtn = document.createElement('button');
     moreBtn.type = 'button';
     moreBtn.className = 'more-btn';

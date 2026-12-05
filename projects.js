@@ -5,6 +5,9 @@ if (!list) return;
 const isLayon = window.location.pathname.includes('/layon/');
 const dataPath = isLayon ? '../data/projects-layon.json' : 'data/projects-lion.json';
 
+// "More" buttons are switched off: set to true to let visitors expand descriptions again
+const SHOW_MORE = false;
+
 const linkLabels = { repo: 'Repo', paper: 'Notes', arxiv: 'arXiv', demo: 'Demo', slides: 'Slides', video: 'Video', site: 'Site' };
 const typeLabels = { project: 'Software', notes: 'Notes' };
 
@@ -48,7 +51,7 @@ byType.forEach((items, type) => {
       summary.className = 'card-summary';
       summary.appendChild(document.createTextNode(entry.summary + ' '));
 
-      if (entry.description) {
+      if (entry.description && SHOW_MORE) {
         const moreBtn = document.createElement('button');
         moreBtn.type = 'button';
         moreBtn.className = 'more-btn';
