@@ -8,7 +8,7 @@ const dataPath = isLayon ? '../data/projects-layon.json' : 'data/projects-lion.j
 // "More" buttons are switched off: set to true to let visitors expand descriptions again
 const SHOW_MORE = false;
 
-const linkLabels = { repo: 'Repo', paper: 'Notes', arxiv: 'arXiv', demo: 'Demo', slides: 'Slides', video: 'Video', site: 'Site' };
+const linkLabels = { repo: 'Code', paper: 'Notes', arxiv: 'arXiv', demo: 'Demo', slides: 'Slides', video: 'Video', site: 'Site' };
 const typeLabels = { project: 'Software', notes: 'Notes' };
 
 let entries = [];

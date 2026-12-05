@@ -9,7 +9,7 @@ const dataPath = isLayon ? '../data/portfolio-layon.json' : 'data/portfolio-lion
 // "More" buttons are switched off: set to true to let visitors expand descriptions again
 const SHOW_MORE = false;
 
-const linkLabels = { repo: 'Repo', paper: 'Paper', arxiv: 'arXiv', huggingface: 'HuggingFace', demo: 'Demo', slides: 'Slides', video: 'Video', site: 'Site' };
+const linkLabels = { repo: 'Code', paper: 'Paper', arxiv: 'arXiv', huggingface: 'HuggingFace', demo: 'Demo', slides: 'Slides', video: 'Video', site: 'Site' };
 const typeLabels = { research: 'Academic Research', professional: 'Professional Work', software: 'Software', project: 'Project', online: 'Online', print: 'Print' };
 
 let visible = [];
