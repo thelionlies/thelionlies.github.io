@@ -114,7 +114,7 @@
     "tags": [
       "ai-engineering"
     ],
-    "summary": "This study maps payments as a customer-merchant graph and introduces the Merchant Importance Score, which measures how uniquely a merchant matters to each customer. Master’s capstone with BPI.",
+    "summary": "This study maps payments as a customer-merchant graph and introduces the Merchant Importance Score, which measures how uniquely a merchant matters to each customer. I then applied it with community detection and GNNs to uncover hidden high-value customers. Master’s capstone with BPI.",
     "description": "Conventional transaction analysis based on frequency or total spending often misses how distinctively a customer prefers a particular merchant. This study models customer-merchant payment data as a bipartite graph and introduces the Merchant Importance Score (MIS), an edge-weighting scheme that captures how uniquely important a merchant is to a customer relative to others. Applied to Private Wealth customers of BPI, MIS-based analysis reveals a behavioral pattern concentrated in upscale dining that simpler methods miss. The study also incorporates MIS-derived similarity profiles into a graph neural network to surface non-PW customers with high affinity for the PW segment.",
     "thought": "My master's capstone. Sucks that I cannot share results due to NDA.",
     "links": {
