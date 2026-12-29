@@ -108,7 +108,7 @@ The active tab is chosen from the file name. Only `/` and `/layon/` count as Hom
 
 ### SEO
 
-Each live page has a meta description, Open Graph and Twitter tags (for link previews when shared), and a canonical link. The preview image is the persona's portrait (`images/lion.jpg` or `images/layon.png`). When adding a page, copy these tags from a sibling page and change the title, description and URLs, then add the page to `sitemap.xml`. `robots.txt` keeps search engines out of `/legacy/`.
+Each live page has a meta description, Open Graph and Twitter tags (for link previews when shared), and a canonical link. The preview image is the persona's portrait (`images/lion.jpg` or `images/layon.png`). When adding a page, copy these tags from a sibling page and change the title, description and URLs, then add the page to `sitemap.xml`. `robots.txt` keeps search engines out of `/legacy/`. Both homepages also carry JSON-LD structured data describing the same person (keep the two copies in sync when roles change), and the `<noscript>` nav links the two identities for crawlers that don't run JavaScript. Update `<lastmod>` in `sitemap.xml` when a page changes.
 
 ### Legacy
 
