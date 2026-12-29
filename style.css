@@ -1585,7 +1585,7 @@ html.scrolled .topbar { background: var(--bg); border-bottom-color: var(--border
   .topbar nav a[data-page="home"] { display: none; }
 }
 
-/* Lab: a grid of boxed cards, image on top (Work stays a list of rows).
+/* Explore: a grid of boxed cards, image on top (Work stays a list of rows).
    The whole card opens the project: the "Open" link stretches over it. */
 #explore-list {
   display: grid;
