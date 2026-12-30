@@ -2,7 +2,7 @@
   {
     "title": "Tula Tulkit",
     "symbol": "accent",
-    "image": "/images/lab/tula-tulkit.webp?v=1",
+    "image": "/images/lab/tula-tulkit.webp?v=2",
     "lang": "fil",
     "summary": "A tool for writing traditional Filipino poems. It counts syllables, checks rhyme and form, and suggests words that rhyme.",
     "url": "https://thelionlies.github.io/tula-tulkit/"
